@@ -112,7 +112,7 @@
   };
 
   /* 按需加载数据脚本：texts 原文 8.8MB / extra 玄学 1.2MB */
-  var _lazyMap = { texts: 'data/texts.js', extra: 'data/extra.js' }, _lazyP = {};
+  var _lazyMap = { texts: 'data/texts.js?v=20261205', extra: 'data/extra.js?v=20261205' }, _lazyP = {};
   APP.ensure = function (key) {
     if (key === 'texts' && K.texts && K.texts.length) return Promise.resolve(K.texts);
     if (key === 'extra' && window.__EXTRA) return Promise.resolve(window.__EXTRA);

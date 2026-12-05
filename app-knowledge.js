@@ -518,7 +518,11 @@
     var sh = bookEntries(['伤寒论']), jg = bookEntries(['金匮要略']);
     var h = header('知识库') + navRow('shanghan');
     h += '<div class="hd" style="padding:2px 18px 4px"><h1 style="font-size:19px">伤寒 · 金匮</h1></div>';
-    h += '<div class="callout gold" style="margin:6px 14px 14px">《人纪·伤寒论》《人纪·金匮要略》倪师讲稿全文：伤寒 ' + sh.length + ' 篇，金匮 ' + jg.length + ' 篇。条文里的方剂名可直接点开详情。属传统文化参考，非医疗建议。</div>';
+    if (!(K.texts || []).length) {
+      h += '<div class="callout gold" style="margin:6px 14px 14px">原文数据载入中…（首次访问需下载约 9 MB，下载完会自动显示篇数）</div>';
+    } else {
+      h += '<div class="callout gold" style="margin:6px 14px 14px">《人纪·伤寒论》《人纪·金匮要略》倪师讲稿全文：伤寒 ' + sh.length + ' 篇，金匮 ' + jg.length + ' 篇。条文里的方剂名可直接点开详情。属传统文化参考，非医疗建议。</div>';
+    }
     h += '<div class="tool" data-book-open="伤寒论"><div class="tile">🩺</div><div class="tt"><b>伤寒论</b><span>六经辨证 · ' + sh.length + ' 篇（宋本条文 + 六经附录）</span></div><div class="chev">›</div></div>';
     h += '<div class="tool" data-book-open="金匮要略"><div class="tile b">📜</div><div class="tt"><b>金匮要略</b><span>杂病辨证 · ' + jg.length + ' 篇</span></div><div class="chev">›</div></div>';
     h += '<div class="tool" data-book-open="古籍原文"><div class="tile g">📚</div><div class="tt"><b>古籍原文</b><span>灵枢 / 针灸大成 · 全文阅读</span></div><div class="chev">›</div></div>';
