@@ -1,0 +1,54 @@
+汉唐中医 · 倪海厦中医知识库（静态网页版）
+Copyright 2026 zqjs2
+
+This product includes software and data developed at
+jangviktor-web/nihaixia-app (https://github.com/jangviktor-web/nihaixia-app),
+licensed under the Apache License, Version 2.0.
+
+--------------------------------------------------------------------------------
+修改说明 / Statement of Changes
+
+本站（静态网页版）基于上述上游项目的数据与结构改写而成，主要修改如下：
+
+1. 技术形态：由 Flutter / Dart 的 Android 客户端改写为纯静态 HTML / CSS / JavaScript 网页，
+   无需构建、无后端服务、数据全部以 JS 常量形式随页面加载。
+2. 界面与交互：全部重写。采用「知识库 / 工具 / 辨证 / 收藏」四入口，
+   窄屏为底部标签栏，宽屏（≥900px）自动切换为左侧栏 + 多列卡片布局。
+3. 新增模块：3D 经络穴位图谱入口、内经速查（脏象 / 望诊 / 脉诊）、
+   节气卡、12 问六经辨证与趋势记录、全站检索高亮、收藏导出导入。
+4. 数据：经清洗、去重、字段统一与排版调整；未改变方剂、本草、穴位、医案、经典条文的内容本身。
+5. 未使用上游的 AI 问答功能，本站不联网、不调用任何模型接口。
+
+被修改的文件：
+  - data/*.js            上游数据经清洗与格式转换后重新打包
+  - 启动.html / index.html、app-*.js、内经速查.js、工具扩展.js
+                         新编写的界面与逻辑（非上游文件）
+
+--------------------------------------------------------------------------------
+第三方组件 / Third-Party Components
+
+1. tcm3d/ —— 3D 人体经络穴位图谱（作者 Honglouqaz）
+   代码：MIT License（见 tcm3d/LICENSE）
+   穴位数据：CC BY 4.0
+   解剖网格与贴体坐标：CC BY-SA 2.1 JP
+   引用：BodyParts3D, © The Database Center for Life Science
+        licensed under CC Attribution-Share Alike 2.1 Japan
+   详见 tcm3d/DATA_LICENSE.md
+
+2. three.js —— MIT License（tcm3d/demo/vendor/three.module.js 等）
+
+3. iztro v2.6.5 —— MIT License，Copyright SylarLong
+   https://github.com/SylarLong/iztro（data/libs/iztro.min.js）
+
+4. lunar-javascript v1.7.8 —— MIT License，Copyright 6tail
+   https://github.com/6tail/lunar-javascript（data/libs/lunar.js）
+
+5. 内容来源：倪海厦《人纪》系列（伤寒论、金匮要略、黄帝内经、针灸大成、神农本草经）
+   讲授内容的著作权归原作者及权利人所有，本站仅作个人学习整理之用。
+
+--------------------------------------------------------------------------------
+免责声明 / Disclaimer
+
+本站为中医经方学习与资料检索工具，不是医疗机构，不构成医疗建议。
+所有辨证结果、方剂与针灸内容不可替代执业医师的诊断与治疗。
+紫微斗数、易经、四柱等模块为中国传统民俗文化参考，与医疗无关。

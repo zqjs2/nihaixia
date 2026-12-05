@@ -1,0 +1,8 @@
+# 本地备份与临时文件（不入库）
+启动-旧版.html
+_shot/
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+__pycache__/桌面版预览.png
