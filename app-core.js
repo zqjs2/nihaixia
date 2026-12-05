@@ -2,6 +2,9 @@
 (function () {
   var K = window.__KB || {}, T = (K.tools || {}), X = window.__EXTRA || {};
   window.APP = { K: K, T: T, X: X, ALL: [], views: {}, sheets: [] };
+  /* T / X 改为动态取值，便于大体积数据（原文、玄学）延迟载入后立刻可用 */
+  Object.defineProperty(APP, 'T', { get: function () { return (APP.K && APP.K.tools) || {}; }, configurable: true });
+  Object.defineProperty(APP, 'X', { get: function () { return window.__EXTRA || {}; }, configurable: true });
 
   /* ---------- 基础工具 ---------- */
   window.$ = function (id) { return document.getElementById(id); };
@@ -92,6 +95,41 @@
   (K.texts || []).forEach(function (o) { add(o.book || '古籍', o.title, { content: o.content, book: o.book, title: o.title }, o.book || ''); });
   (K.prescriptions || []).forEach(function (c) {
     (c.items || c.entries || []).forEach(function (o) { add('处方', o.name || o.title || '', o, c.name || ''); });
+  });
+
+  /* 延迟载入大体积数据（原文 / 玄学）后重建检索索引 */
+  APP.reindex = function () {
+    ALL.length = 0;
+    (K.formulas || []).forEach(function (o) { add('方剂', o.name, o, (o.category || '') + ' ' + (o.meridian || '') + ' ' + (o.alias || '')); });
+    (K.herbs || []).forEach(function (o) { add('本草', o.name, o, (o.category || '') + ' ' + (o.nature || '')); });
+    (K.acupoints || []).forEach(function (o) { add('穴位', o.name, o, (o.meridian || '')); });
+    (K.acupuncture || []).forEach(function (o) { add('针灸处方', o.symptom, o, (o.category || '') + ' ' + (o.aliases || []).join(' ')); });
+    (K.texts || []).forEach(function (o) { add(o.book || '古籍', o.title, { content: o.content, book: o.book, title: o.title }, o.book || ''); });
+    (K.prescriptions || []).forEach(function (c) {
+      (c.items || c.entries || []).forEach(function (o) { add('处方', o.name || o.title || '', o, c.name || ''); });
+    });
+    return ALL.length;
+  };
+
+  /* 按需加载数据脚本：texts 原文 8.8MB / extra 玄学 1.2MB */
+  var _lazyMap = { texts: 'data/texts.js', extra: 'data/extra.js' }, _lazyP = {};
+  APP.ensure = function (key) {
+    if (key === 'texts' && K.texts && K.texts.length) return Promise.resolve(K.texts);
+    if (key === 'extra' && window.__EXTRA) return Promise.resolve(window.__EXTRA);
+    if (_lazyP[key]) return _lazyP[key];
+    _lazyP[key] = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = _lazyMap[key];
+      s.onload = function () { try { APP.reindex(); } catch (e) { } res(key === 'texts' ? K.texts : window.__EXTRA); };
+      s.onerror = function () { delete _lazyP[key]; rej(new Error('load ' + key + ' failed')); };
+      document.head.appendChild(s);
+    });
+    return _lazyP[key];
+  };
+  /* 空闲时后台预取，不阻塞首屏 */
+  window.addEventListener('load', function () {
+    setTimeout(function () { APP.ensure('texts').catch(function () { }); }, 1500);
+    setTimeout(function () { APP.ensure('extra').catch(function () { }); }, 3000);
   });
 
   APP.find = function (type, title) {

@@ -59,6 +59,16 @@
   function openTool(name) {
     if (name === '针灸图解') { APP.knowledge.openAcu(); return; }
     if (name === '节气养生') { /* 走自定义实现 */ }
+    /* 玄学区依赖的 extra 数据体积较大，按需载入 */
+    var needX = ['天纪讲义', '易经六十四卦', '周公解梦', '小儿关煞', '三山国王灵签', '每日黄历', '玉匣灵兆',
+      '小六壬', '梅花易数', '称骨算命', '受生债', '黄帝四季歌', '紫微排盘', '八字排盘', '我的命盘库'];
+    if (needX.indexOf(name) >= 0 && !window.__EXTRA && APP.ensure) {
+      var sh0 = APP.openSheet({ title: name });
+      sh0.body.innerHTML = '<div class="empty">玄学数据载入中…<br><span style="font-size:12px">首次打开需下载约 1 MB，稍候自动显示</span></div>';
+      APP.ensure('extra').then(function () { APP.closeSheet(sh0); openTool(name); },
+        function () { sh0.body.innerHTML = '<div class="empty">载入失败，请检查网络后重试</div>'; });
+      return;
+    }
     var sh = APP.openSheet({ title: name });
     sh.body.innerHTML = '<div id="toolBody"></div>';
     body = sh.body.querySelector('#toolBody');

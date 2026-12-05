@@ -416,6 +416,13 @@
   }
 
   function renderBookPage(cur, books, title, sub) {
+    if (!(K.texts || []).length) {
+      root.innerHTML = header('知识库') + navRow(cur) +
+        '<div class="empty">原文数据载入中…<br><span style="font-size:12px">首次访问需下载约 9 MB，之后会缓存在浏览器里</span></div>';
+      if (APP.ensure) APP.ensure('texts').then(function () { renderBookPage(cur, books, title, sub); },
+        function () { toast('原文数据下载失败，请检查网络后刷新'); });
+      return;
+    }
     var list = bookEntries(books);
     var h = header('知识库') + navRow(cur);
     h += '<div class="hd" style="padding:2px 18px 4px"><h1 style="font-size:19px">' + esc(title) + '</h1></div>';
@@ -456,6 +463,11 @@
 
   /* ---------- 全局搜索 ---------- */
   function renderSearch() {
+    if (!(K.texts || []).length && APP.ensure && !state._txtPending) {
+      state._txtPending = true;
+      APP.ensure('texts').then(function () { state._txtPending = false; if (kTab === 'search') render(); },
+        function () { state._txtPending = false; });
+    }
     var h = header('知识库') + navRow('search');
     h += searchBar('搜索方剂 / 本草 / 穴位 / 条文 / 医案，如：桂枝、合谷、失眠');
     var q = state.q.trim();
@@ -498,6 +510,11 @@
   }
 
   function renderShanghan() {
+    if (!(K.texts || []).length && APP.ensure && !state._txtPending) {
+      state._txtPending = true;
+      APP.ensure('texts').then(function () { state._txtPending = false; if (kTab === 'shanghan') render(); },
+        function () { state._txtPending = false; });
+    }
     var sh = bookEntries(['伤寒论']), jg = bookEntries(['金匮要略']);
     var h = header('知识库') + navRow('shanghan');
     h += '<div class="hd" style="padding:2px 18px 4px"><h1 style="font-size:19px">伤寒 · 金匮</h1></div>';
